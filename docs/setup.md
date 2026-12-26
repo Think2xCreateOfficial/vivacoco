@@ -64,3 +64,5 @@ Do not commit secret values or live credentials.
 | `XDG_CONFIG_HOME` | Environment variable (optional) | Defaults to `<SITES_RUNTIME_ROOT>/xdg-config` in `scripts/tool-environment.mjs`. |
 | `SITE_ORIGIN` | Optional config passed to `renderSiteHtml` | Must be a valid `https://` origin to emit `<link rel="canonical">`. |
 | `PUBLIC_LAUNCH_APPROVED` | Optional config passed to `renderSiteHtml` | Only when explicitly `true` are `noindex, nofollow` robots directives omitted. |
+| `VERCEL` / `FRAMEWORK_TARGET` | Deployment target selector | Set automatically by Vercel (`VERCEL=1`), switching `scripts/run-framework.mjs` to `next build` (`.next/`) instead of Cloudflare `vinext build` (`dist/`). |
+| `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_D1_DATABASE_ID`, `CLOUDFLARE_API_TOKEN` | Environment variables (optional, Vercel) | Used by `lib/cf-workers-vercel-shim.ts` when running on Vercel/Node to forward D1 queries over the Cloudflare D1 HTTP API. Without them, `POST /api/enquiries` and `POST /api/contact` fail closed with `503`. |

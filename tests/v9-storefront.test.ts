@@ -29,6 +29,7 @@ import {
   formatInrPaise,
   PRIMARY_PRODUCT,
 } from "../src/site/content/catalog";
+import { env as vercelCfShimEnv } from "../lib/cf-workers-vercel-shim";
 import { ALL_ROUTES, buildSitemapXml } from "../src/site/routes";
 
 const rootDir = fileURLToPath(new URL("..", import.meta.url));
@@ -288,5 +289,10 @@ describe("V10 catalog pricing, cart persistence, WhatsApp single-step checkout &
     undoLastRemoval();
     assert.equal(getCartUnitCount(loadCart()), 12);
     saveCart({ version: 1, items: [] });
+  });
+
+  it("provides a safe undefined D1 binding from the Vercel Cloudflare shim when unconfigured", () => {
+    assert.equal(vercelCfShimEnv.DB, undefined);
+    assert.equal(vercelCfShimEnv.RATE_LIMITER, undefined);
   });
 });
