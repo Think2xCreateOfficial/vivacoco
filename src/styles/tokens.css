@@ -1,0 +1,55 @@
+@font-face {
+  font-family: DM;
+  src: url(/DMSans_400Regular.ttf);
+  font-display: swap;
+}
+
+@font-face {
+  font-family: DM;
+  font-weight: 700;
+  src: url(/DMSans_700Bold.ttf);
+  font-display: swap;
+}
+
+@font-face {
+  font-family: F;
+  src: url(/Fraunces_400Regular.ttf);
+  font-display: swap;
+}
+
+@font-face {
+  font-family: F;
+  font-style: italic;
+  src: url(/Fraunces_400Regular_Italic.ttf);
+  font-display: swap;
+}
+
+html {
+  --pad: clamp(18px, 4.5vw, 56px);
+  --green: #103d27;
+  scrollbar-width: none;
+}
+
+:root {
+  --color-primary: #103d29;
+  --color-primary-dark: #0c3020;
+  --color-secondary: #52952d;
+  --color-accent: #a8c967;
+  --color-background: #ffffff;
+  --color-surface: #f5f8ef;
+  --color-cream: #faf9f3;
+  --color-heading: #103d29;
+  --color-body: #485b4e;
+  --color-muted: #5c6e62;
+  --color-border: #dce5da;
+  --color-white: #ffffff;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+  --cream: #fffef4;
+  --lime: #d8f5a5;
+  --pad: clamp(18px, 4.5vw, 56px);
+  --container-max: 1180px;
+}

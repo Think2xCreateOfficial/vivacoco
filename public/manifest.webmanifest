@@ -1,0 +1,16 @@
+{
+  "name": "VivaCoco — Premium Tender Coconut",
+  "short_name": "VivaCoco",
+  "description": "Fresh tender coconut water, served straight from the shell.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#103d29",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

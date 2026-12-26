@@ -1,0 +1,164 @@
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -100px;
+  z-index: 20;
+  background: #103d27;
+  color: #fffef4;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  transition: top 0.15s;
+}
+
+.skip-link:focus {
+  top: 12px;
+  outline: 2px solid #d8f5a5;
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid #267c48;
+  outline-offset: 3px;
+}
+
+header:not(.solid):not(.day) :focus-visible,
+#film :focus-visible,
+#top:focus-visible {
+  outline-color: #d8f5a5;
+}
+
+/* Readable fallback when JavaScript is disabled */
+html:not(.js) #studio {
+  height: auto;
+  padding: 110px var(--pad) 56px;
+}
+
+html:not(.js) .white {
+  position: static;
+  height: auto;
+  overflow: visible;
+}
+
+html:not(.js) #journey,
+html:not(.js) .studioBar {
+  display: none;
+}
+
+html:not(.js) .verses {
+  position: static;
+  width: min(760px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 28px;
+}
+
+html:not(.js) .verse {
+  position: static;
+  transform: none;
+  opacity: 1;
+}
+
+html:not(.js) #film-story {
+  height: auto;
+}
+
+html:not(.js) #film {
+  position: static;
+  height: auto;
+  background: #071b10;
+  padding: 56px var(--pad);
+  display: grid;
+  gap: 32px;
+}
+
+html:not(.js) #film .layer,
+html:not(.js) #film .film-controls {
+  display: none;
+}
+
+html:not(.js) #film .lead,
+html:not(.js) #film .chapter,
+html:not(.js) #film .ready {
+  position: static;
+  width: min(760px, 100%);
+  margin: 0 auto;
+  transform: none;
+  opacity: 1;
+  color: var(--cream);
+}
+
+html:not(.js) #open {
+  height: auto;
+  padding: 56px var(--pad);
+}
+
+html:not(.js) .stage {
+  position: static;
+  height: auto;
+  padding: 0;
+}
+
+html:not(.js) .object canvas,
+html:not(.js) .rotate {
+  display: none;
+}
+
+html:not(.js) .demo-fallback {
+  display: block !important;
+}
+
+html:not(.js) #moments {
+  height: auto;
+  padding: 56px var(--pad);
+}
+
+html:not(.js) .gallery {
+  position: static;
+  height: auto;
+  padding: 0;
+}
+
+html:not(.js) .tabs,
+html:not(.js) .slide-progress {
+  display: none;
+}
+
+html:not(.js) .panels {
+  display: grid;
+  gap: 24px;
+  padding-inline: 0;
+}
+
+html:not(.js) .panels article {
+  height: 360px;
+}
+
+html:not(.js) #who {
+  display: grid !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #studio {
+    height: 640svh;
+  }
+  #film video,
+  .ready,
+  .lead,
+  #jump i:before,
+  #nextDrop i:before {
+    animation: none;
+  }
+  #film video,
+  #film .layer,
+  #orders .photo,
+  .enquire {
+    transform: none !important;
+  }
+  .lineStep i,
+  .uses label,
+  .pill,
+  .stage .steps button {
+    transition: none;
+  }
+}

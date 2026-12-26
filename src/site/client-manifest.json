@@ -1,0 +1,11 @@
+{
+  "homeCss": "/assets/home.fc5c77e299.css",
+  "interiorCss": "/assets/interior.d5c21df644.css",
+  "workerJs": "/assets/opening-worker.9182152991.js",
+  "entries": {
+    "home": "/assets/home.5728c674be.js",
+    "product": "/assets/product.dd17ec36dd.js",
+    "contact": "/assets/contact.4c8fe996ef.js",
+    "interior": "/assets/interior.7678580fe6.js"
+  }
+}

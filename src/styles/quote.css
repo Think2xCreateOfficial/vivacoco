@@ -1,0 +1,515 @@
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog {
+  border: 0;
+  border-radius: 26px;
+  padding: 52px;
+  color: var(--green);
+  width: min(568px, 93vw);
+  background: #fbfcf3;
+  max-height: 91dvh;
+}
+
+dialog::backdrop {
+  background: #03180aa3;
+  backdrop-filter: blur(12px);
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 30px;
+  line-height: 1;
+  width: 40px;
+  height: 40px;
+}
+
+.home-faq details {
+  border-bottom: 1px solid #c4d3ca;
+}
+
+.home-faq summary {
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  min-height: 48px;
+}
+
+.home-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.home-faq summary::after {
+  content: "+";
+  font-size: 20px;
+  line-height: 1;
+}
+
+.home-faq details[open] summary::after {
+  content: "−";
+}
+
+.home-faq details p {
+  font-size: 16px;
+  margin-top: 0;
+  color: var(--color-body);
+}
+
+#orders {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  min-height: 100svh;
+  background: #fafbf5;
+  color: #123f2b;
+  align-items: stretch;
+  padding-top: clamp(72px, 10vh, 100px);
+  overflow: hidden;
+}
+
+#orders em {
+  color: #2b773b;
+}
+
+#orders .photo {
+  margin: 2.1vw 0 2.1vw 2.1vw;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(#05140980, transparent 49%),
+    url(/tray.webp) center center/cover;
+  color: white;
+  text-align: center;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(35px, 6vh, 90px) 4%;
+  transform: translateX(calc(-10% + var(--entry, 1) * 10%));
+  opacity: calc(0.45 + 0.55 * var(--entry, 1));
+}
+
+#orders .photo h2 {
+  font-size: clamp(44px, 5.15vw, 102px);
+  line-height: 0.99;
+  margin-top: 20px;
+}
+
+#orders .photo h2 em {
+  color: #e3ffbe !important;
+}
+
+#orders .photo .eyebrow {
+  letter-spacing: 0.23em;
+}
+
+#orders .enquire {
+  width: min(78%, 630px);
+  margin: auto;
+  padding: 46px 0;
+  text-align: left;
+  transform: translateY(calc(50px - 50px * var(--entry, 1)));
+  opacity: calc(0.3 + 0.7 * var(--entry, 1));
+}
+
+.quoteTop,
+.review {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#countStep {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.lineStep {
+  background: #dce3d6;
+  height: 2px;
+  margin: 15px 0 30px;
+}
+
+.lineStep i {
+  display: block;
+  background: #609537;
+  width: 50%;
+  height: 100%;
+  transition: width 0.35s;
+}
+
+#orders #quoteTitle {
+  font-size: clamp(40px, 4.4vw, 75px);
+  margin: 0;
+  outline: 0;
+}
+
+#orders .enquire p {
+  line-height: 1.5;
+  color: #516457;
+  font-size: 16px;
+  margin: 12px 0 26px;
+  max-width: 28em;
+}
+
+#quote {
+  display: block;
+}
+
+#quote .pane {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 16px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+#quote fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+#quote legend,
+#quote label {
+  display: grid;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 9px;
+}
+
+#quote legend {
+  padding: 0;
+  margin-bottom: 10px;
+}
+
+.uses {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#quote .uses label {
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  border: 1px solid #d3ddce;
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px 0;
+  transition: background 0.2s, border-color 0.25s;
+}
+
+#quote .uses label:hover {
+  border-color: #75915f;
+}
+
+#quote .uses label:has(:checked) {
+  border-color: #245b34;
+  background: #eaf4dc;
+  box-shadow: 0 0 0 0.6px #245b34;
+}
+
+#quote .uses label:has(:checked):after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  background: #376a35;
+  border-radius: 100%;
+}
+
+#quote .uses label:focus-within {
+  outline: 2px solid #427d28;
+  outline-offset: 2px;
+}
+
+.uses svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.45;
+}
+
+#quote input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+  height: 100%;
+}
+
+input,
+select {
+  color: var(--green);
+  width: 100%;
+  min-width: 0;
+  border-radius: 12px;
+  border: 1px solid #cbd5c6;
+  font: 16px DM, Arial, sans-serif;
+  background: white;
+  height: 51px;
+  padding: 0 15px;
+  outline-offset: 2px;
+  outline-color: #267c48;
+}
+
+#quote input::placeholder {
+  color: #758079;
+  font-size: 15px;
+}
+
+#orders form input:focus,
+#orders select:focus {
+  outline: 2px solid #53884a;
+}
+
+form small {
+  line-height: 1.5;
+  color: #43594b;
+}
+
+form button:disabled {
+  opacity: 0.7;
+}
+
+#error {
+  color: #a1200b;
+  margin-top: 10px;
+}
+
+#error:empty {
+  display: none;
+}
+
+#orders .enquire #quote .pill {
+  width: 100%;
+  gap: 12px;
+  height: 54px;
+  margin-top: 3px;
+}
+
+#quote small.soft {
+  text-align: center;
+  font-size: 13px;
+  margin-top: -11px;
+}
+
+#orders .review {
+  padding: 17px 20px;
+  gap: 12px;
+  background: #eaf1e0;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+
+#orders .review span {
+  display: block;
+  font-size: 14px;
+  margin-top: 5px;
+  color: #51725d;
+}
+
+#changeOrder {
+  font-size: 14px;
+}
+
+#thanks {
+  padding: 25px 0;
+  border-block: 1px solid #bdc9b6;
+}
+
+#thanks svg {
+  width: 44px;
+  height: 44px;
+  stroke-width: 1.3;
+  margin-bottom: 15px;
+}
+
+#thanks h3 {
+  font-size: clamp(34px, 4vw, 57px);
+  margin: 0;
+}
+
+#orders .contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+  border-top: 1px solid #d9e1d4;
+  padding-top: 21px;
+  gap: 12px;
+  font-size: 14px;
+}
+
+#orders .contact > *:hover {
+  text-decoration: underline;
+}
+
+#orders .contact a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+
+.contact svg {
+  width: 17px;
+  height: 17px;
+}
+
+@media (max-width: 1000px) {
+  #orders .enquire {
+    width: 88%;
+  }
+  .uses {
+    gap: 6px;
+  }
+  #quote .uses label {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 950px) {
+  #orders .photo h2 {
+    font-size: 5vw;
+  }
+}
+
+@media (max-width: 800px), (max-aspect-ratio: 4/5) {
+  dialog {
+    padding: 44px 22px 24px;
+  }
+  #orders {
+    display: block;
+    padding-top: 68px;
+  }
+  #orders .photo {
+    height: 22svh;
+    min-height: 144px;
+    margin: 12px 5% 0;
+    justify-content: flex-start;
+    align-items: center;
+    border-radius: 20px;
+    padding: 6%;
+    text-align: left;
+    background: linear-gradient(90deg, #051f0cd6, transparent 95%),
+      url(/tray.webp) 50% 57%/cover;
+  }
+  #orders .photo h2 {
+    font-size: clamp(32px, 7vw, 50px);
+    max-width: none;
+    margin: 8px 0;
+  }
+  #orders .photo .eyebrow {
+    justify-content: start;
+    font-size: 10px;
+  }
+  #orders .photo .eyebrow:before,
+  #orders .photo .eyebrow:after {
+    display: none;
+  }
+  #orders .enquire {
+    width: 89%;
+    padding: 27px 0 55px;
+    margin: auto;
+  }
+  #orders .enquire p {
+    font-size: 15px;
+    margin: 10px 0 21px;
+  }
+  .lineStep {
+    margin: 12px 0 22px;
+  }
+  #quote .pane {
+    gap: 17px 11px;
+  }
+  #quote input:not([type="radio"]),
+  #quote select {
+    padding: 0 10px;
+  }
+  #orders .contact {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 13px;
+  }
+  #quote .uses label {
+    font-size: 11px;
+    padding: 14px 2px;
+  }
+  #quote small.soft {
+    margin-top: -5px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 450px) {
+  #who > label,
+  #quote label.trade {
+    grid-column: 1 / -1;
+  }
+  #quote input::placeholder {
+    font-size: 13px;
+  }
+  #quote legend,
+  #quote label {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 365px) {
+  #orders form {
+    grid-template-columns: 1fr;
+  }
+  #orders .contact {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 355px) {
+  .uses {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-height: 750px) and (min-width: 801px) {
+  #orders .enquire {
+    padding: 35px 0;
+  }
+  #orders .photo {
+    margin-block: 18px;
+  }
+  #quote .pane {
+    gap: 14px;
+  }
+  #orders .enquire p {
+    margin-block: 10px 16px;
+  }
+  #quote .uses label {
+    padding: 12px 0;
+  }
+  #orders .contact {
+    margin-top: 18px;
+    padding-top: 18px;
+  }
+}
